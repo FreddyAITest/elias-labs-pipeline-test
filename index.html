@@ -1,72 +1,305 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-x">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Elias Labs — Pipeline Test</title>
-  <meta name="description" content="Elias Labs builds focused software, end to end. Research, design, build, deploy.">
-  <link rel="stylesheet" href="styles.css">
+  <title>Last Light Arena — Hold the last light against the horde</title>
+  <meta name="description" content="A top-down iOS arena survival built for short runs, hard choices, and a fair fight. Meet Last Light Arena and read our player-first monetization plan.">
+  <link rel="canonical" href="https://elias-labs-pipeline-test.netlify.app/">
+  <meta name="theme-color" content="#0B0D12">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Last Light Arena">
+  <meta property="og:title" content="Last Light Arena — Hold the last light against the horde">
+  <meta property="og:description" content="A top-down iOS arena survival built for short runs, hard choices, and a fair fight. Meet Last Light Arena and read our player-first monetization plan.">
+  <meta property="og:url" content="https://elias-labs-pipeline-test.netlify.app/">
+  <meta property="og:image" content="https://elias-labs-pipeline-test.netlify.app/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Last Light Arena — Hold the last light against the horde">
+  <meta name="twitter:description" content="A top-down iOS arena survival built for short runs, hard choices, and a fair fight.">
+  <meta name="twitter:image" content="https://elias-labs-pipeline-test.netlify.app/assets/img/og-default.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Last Light Arena",
+    "description": "A top-down iOS arena survival built for short runs, hard choices, and a fair fight.",
+    "genre": ["Arena survival", "Roguelite"],
+    "gamePlatform": "iOS",
+    "operatingSystem": "iOS",
+    "applicationCategory": "Game",
+    "inLanguage": ["en", "de"],
+    "publisher": { "@type": "Organization", "name": "Elias Labs" }
+  }
+  </script>
 </head>
-<body id="top">
+<body class="min-h-screen">
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container header__inner">
-      <a class="wordmark" href="#top">Elias Labs</a>
-      <a class="button" href="mailto:hello@eliaslabs.example">Start a conversation</a>
+  <header class="site-header sticky top-0 z-50 border-b border-line">
+    <div class="container-arena flex min-h-16 items-center justify-between gap-4">
+      <a class="wordmark" href="/" aria-label="Last Light Arena — home">
+        <span class="light-mark" aria-hidden="true"></span>
+        <span class="flex flex-col leading-tight">
+          <span>Last Light Arena</span>
+          <span class="font-sans text-[0.7rem] font-normal tracking-normal text-muted">by Elias Labs</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-7 lg:flex" aria-label="Main">
+        <a class="nav-link" href="/#game">The Game</a>
+        <a class="nav-link" href="/#promise">Our Promise</a>
+        <a class="nav-link" href="/blog/">Blog</a>
+        <a class="nav-link" href="/#studio">Studio</a>
+        <a class="btn-primary ml-2" href="/blog/the-last-light-rule/">Read the plan</a>
+      </nav>
+
+      <button class="inline-flex h-11 w-11 items-center justify-center rounded-md text-cream transition-colors hover:text-amber lg:hidden" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" hidden class="border-t border-line bg-surface lg:hidden">
+      <nav class="container-arena flex flex-col py-2" aria-label="Mobile">
+        <a class="nav-link min-h-12 border-b border-line px-1" href="/#game">The Game</a>
+        <a class="nav-link min-h-12 border-b border-line px-1" href="/#promise">Our Promise</a>
+        <a class="nav-link min-h-12 border-b border-line px-1" href="/blog/">Blog</a>
+        <a class="nav-link min-h-12 border-b border-line px-1" href="/#studio">Studio</a>
+        <a class="btn-primary mt-4 w-full" href="/blog/the-last-light-rule/">Read the plan</a>
+      </nav>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero__inner">
-        <p class="eyebrow">ELIAS LABS · PIPELINE TEST</p>
-        <h1 id="hero-title">Elias Labs builds focused software, end to end.</h1>
-        <p class="lead">We turn a clear problem into a shipped product — research, design, build, deploy. This page is our one-page pipeline test.</p>
-        <a class="button" href="mailto:hello@eliaslabs.example">Start a conversation</a>
+  <main id="main" tabindex="-1">
+    <section class="relative overflow-hidden" aria-labelledby="hero-title">
+      <div class="hero-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+      <div class="container-arena relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-12 lg:gap-10 lg:py-32">
+        <div class="lg:col-span-7">
+          <p class="status-pill">iOS · In development</p>
+          <p class="eyebrow mt-6">LAST LIGHT ARENA</p>
+          <h1 id="hero-title" class="text-display-xl mt-4 text-cream">Hold the last light against the horde.</h1>
+          <p class="text-body-l mt-6 max-w-xl text-muted">A top-down arena survival built for short runs, hard choices, and a fair fight — even after the lantern burns low.</p>
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a class="btn-primary" href="#game">Explore the game</a>
+            <a class="btn-secondary" href="/blog/the-last-light-rule/">Read the monetization plan</a>
+          </div>
+          <p class="mt-5 text-sm text-muted">Free to play. No pay-to-win. No loot boxes.</p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto w-full max-w-md overflow-hidden rounded-xl border border-line bg-ink-2" style="box-shadow: var(--shadow-glow);">
+            <svg class="block h-auto w-full" viewBox="0 0 480 420" role="img" aria-labelledby="hero-art-title">
+              <title id="hero-art-title">An abstract dark cave arena lit by a single warm lantern, with a lone survivor at the centre.</title>
+              <defs>
+                <radialGradient id="lantern" cx="50%" cy="46%" r="55%">
+                  <stop offset="0%" stop-color="#FFDD9A" stop-opacity="0.95"/>
+                  <stop offset="18%" stop-color="#FFC766" stop-opacity="0.5"/>
+                  <stop offset="46%" stop-color="#FF8A4C" stop-opacity="0.16"/>
+                  <stop offset="100%" stop-color="#FF8A4C" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#141821"/>
+                  <stop offset="100%" stop-color="#0B0D12"/>
+                </linearGradient>
+              </defs>
+              <rect width="480" height="420" fill="#0B0D12"/>
+              <path d="M0 330 Q120 300 240 322 T480 312 V420 H0 Z" fill="url(#floor)"/>
+              <path d="M0 120 Q90 70 180 96 T360 78 T480 120" fill="none" stroke="#2A3140" stroke-width="2" opacity="0.7"/>
+              <path d="M-20 210 Q110 160 230 192 T500 176" fill="none" stroke="#2A3140" stroke-width="2" opacity="0.5"/>
+              <path d="M40 380 Q160 340 300 366 T520 356" fill="none" stroke="#3A4457" stroke-width="2" opacity="0.4"/>
+              <ellipse cx="240" cy="212" rx="210" ry="180" fill="url(#lantern)"/>
+              <g fill="#0B0D12" opacity="0.92">
+                <ellipse cx="240" cy="250" rx="34" ry="12"/>
+                <path d="M222 248 q18 -52 36 0 z"/>
+                <circle cx="240" cy="196" r="15"/>
+              </g>
+              <g fill="none" stroke="#FFC766" stroke-width="2" stroke-linecap="round" opacity="0.9">
+                <path d="M258 224 l10 -26"/>
+              </g>
+              <circle cx="269" cy="196" r="7" fill="#FFDD9A"/>
+              <circle cx="269" cy="196" r="16" fill="#FFC766" opacity="0.18"/>
+              <g fill="#FFC766" opacity="0.45">
+                <circle cx="120" cy="140" r="1.6"/><circle cx="360" cy="120" r="1.4"/>
+                <circle cx="330" cy="300" r="1.5"/><circle cx="150" cy="320" r="1.3"/>
+                <circle cx="400" cy="240" r="1.2"/><circle cx="80" cy="250" r="1.4"/>
+              </g>
+            </svg>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="capabilities" aria-labelledby="capabilities-title">
-      <div class="container">
-        <h2 id="capabilities-title">What we do</h2>
-        <div class="cards">
-          <article class="card">
-            <span class="card__index" aria-hidden="true">01</span>
-            <h3>Research that decides.</h3>
-            <p>We scope the problem before writing code.</p>
+    <section id="game" class="scroll-x border-t border-line bg-ink-2 section-pad" aria-labelledby="game-title">
+      <div class="container-arena">
+        <p class="eyebrow">THE GAME</p>
+        <h2 id="game-title" class="text-h2 mt-3 max-w-2xl text-cream">Short runs. Hard choices. One last light.</h2>
+        <p class="text-body-l mt-5 max-w-3xl text-muted">Move with your thumb, auto-fire at the nearest enemy, and build a run from three random upgrade cards. The cave gets darker. The horde gets faster. Your light is the only thing between them.</p>
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4" data-reveal>
+          <article class="card card-hover flex flex-col">
+            <span class="icon-tile" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>
+            </span>
+            <h3 class="text-h3 mt-4 text-cream">Two authored arenas</h3>
+            <p class="mt-2 text-muted">The Cave asks you to reach level 10 and put down the Abomination. The Slime Pit throws splitting slimes and three bosses at you in a four-minute sprint. No endless filler — every map has a goal.</p>
           </article>
-          <article class="card">
-            <span class="card__index" aria-hidden="true">02</span>
-            <h3>Design that ships.</h3>
-            <p>Clean interfaces built for real use, not demos.</p>
+
+          <article class="card card-hover flex flex-col">
+            <span class="icon-tile" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a7 7 0 0 0-7 7v4a7 7 0 0 0 14 0v-4a7 7 0 0 0-7-7Z"/><path d="M9 12h.01M15 12h.01M10 16c.6.6 1.2.9 2 .9s1.4-.3 2-.9"/></svg>
+            </span>
+            <h3 class="text-h3 mt-4 text-cream">Tells you can learn</h3>
+            <p class="mt-2 text-muted">Bosses arrive at run levels 5, 8, and 10. The Giant Zombie charges. The Broodmother floods the floor with acid. The Abomination saves its worst for half health.</p>
           </article>
-          <article class="card">
-            <span class="card__index" aria-hidden="true">03</span>
-            <h3>Delivery that lasts.</h3>
-            <p>Static, fast, and maintained after launch.</p>
+
+          <article class="card card-hover flex flex-col">
+            <span class="icon-tile" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+            </span>
+            <h3 class="text-h3 mt-4 text-cream">One weapon. Four paths.</h3>
+            <p class="mt-2 text-muted">Start with the pistol, then swap or upgrade into the shotgun, SMG, or lightning cannon. Card upgrades keep your weapon level when you switch. A healer companion keeps you standing.</p>
+          </article>
+
+          <article class="card card-hover flex flex-col">
+            <span class="icon-tile" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 7v5c0 4.5 3.2 7.7 7.5 9 4.3-1.3 7.5-4.5 7.5-9V7Z"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
+            <h3 class="text-h3 mt-4 text-cream">Builds with real stakes</h3>
+            <p class="mt-2 text-muted">Three random cards per level-up, each rated one to three stars. Bank coins for permanent workshop upgrades after your first win. Then step into Hardcore, where none of it follows you.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="contact" aria-labelledby="contact-title">
-      <div class="container contact__inner">
-        <h2 id="contact-title">Built by a small team.</h2>
-        <p>A small team of researchers, designers, and engineers. Fewer handoffs, faster loops, better outcomes.</p>
-        <a class="button button--link" href="mailto:hello@eliaslabs.example">Tell us what you're building →</a>
+    <section id="hardcore" class="scroll-x border-t border-line section-pad" aria-labelledby="hardcore-title">
+      <div class="container-arena grid gap-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <p class="eyebrow">HARDCORE · IN DEVELOPMENT</p>
+          <h3 id="hardcore-title" class="text-h2 mt-3 text-cream">The one mode we will not monetize.</h3>
+          <p class="text-body-l mt-5 max-w-2xl text-muted">One life. No shop perks. Everyone starts with the pistol. A weekly leaderboard per map, scored on speed and damage taken — and nothing you can buy will change it.</p>
+          <a class="text-link mt-6 inline-flex min-h-11 items-center gap-2" href="/blog/the-last-light-rule/#the-hardcore-promise">See how we protect it <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="card" style="background: var(--color-surface-2); border-left: 2px solid var(--color-amber);">
+            <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
+              <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3 sm:block lg:flex">
+                <dd class="stat-number text-3xl">1</dd>
+                <dt class="text-sm text-muted">life</dt>
+              </div>
+              <div class="flex items-baseline justify-between gap-4 border-b border-line pb-3 sm:block lg:flex">
+                <dd class="stat-number text-3xl">0</dd>
+                <dt class="text-sm text-muted">shop perks</dt>
+              </div>
+              <div class="flex items-baseline justify-between gap-4 sm:block lg:flex">
+                <dd class="stat-number text-2xl">Weekly</dd>
+                <dt class="text-sm text-muted">leaderboard</dt>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="promise" class="scroll-x border-t border-line bg-ink-2 section-pad" aria-labelledby="promise-title">
+      <div class="container-arena">
+        <p class="eyebrow">PLAYER-FIRST MONETIZATION</p>
+        <h2 id="promise-title" class="text-h2 mt-3 max-w-2xl text-cream">We sell identity, not power.</h2>
+        <p class="text-body-l mt-5 max-w-3xl text-muted">Last Light Arena is free to play. That only works if the fight stays fair. So the store follows four rules.</p>
+
+        <div class="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4" data-reveal>
+          <article class="card card-hover">
+            <h3 class="text-h3 text-cream">Sell identity, not power.</h3>
+            <p class="mt-2 text-muted">Skins, supporter packs, and convenience. Never stats, never a shortcut through the hard part.</p>
+          </article>
+          <article class="card card-hover">
+            <h3 class="text-h3 text-cream">Optional means optional.</h3>
+            <p class="mt-2 text-muted">Rewarded ads only when you choose them: double coins, a revive, a reroll. No mid-run interruptions and no banners.</p>
+          </article>
+          <article class="card card-hover">
+            <h3 class="text-h3 text-cream">Hardcore stays pure.</h3>
+            <p class="mt-2 text-muted">One life, no shop perks, pistol start. The weekly leaderboard cannot be bought, and it never will be.</p>
+          </article>
+          <article class="card card-hover">
+            <h3 class="text-h3 text-cream">No loot boxes. Ever.</h3>
+            <p class="mt-2 text-muted">Direct purchases, visible prices, no gambling mechanics. If a currency can buy power, it cannot be bought with money.</p>
+          </article>
+        </div>
+
+        <blockquote class="mt-12 border-l-[3px] border-amber pl-5 md:max-w-3xl">
+          <p class="text-h3 leading-snug text-cream">“Sell them a skin they love. Let them choose an ad for a second chance. Never sell them the win.”</p>
+          <cite class="mt-3 block font-mono text-xs uppercase tracking-[0.12em] not-italic text-muted">— The Last Light Rule</cite>
+        </blockquote>
+
+        <article class="card mt-12 md:p-8" style="background: var(--color-surface-2);">
+          <p class="eyebrow">FROM THE BLOG</p>
+          <h3 class="text-h3 mt-3 max-w-2xl text-cream">The Last Light Rule: How to Monetize a Survival Game Without Selling Out</h3>
+          <p class="mt-3 max-w-3xl text-muted">Mobile games can make money without selling power. A player-first look at cosmetics, optional ads, and why hardcore fairness is a business asset.</p>
+          <p class="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-muted">6 December 2026 · 7 min read</p>
+          <a class="text-link mt-5 inline-flex min-h-11 items-center gap-2" href="/blog/the-last-light-rule/">Read the full plan <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section id="studio" class="scroll-x border-t border-line section-pad" aria-labelledby="studio-title">
+      <div class="container-arena grid gap-8 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-4">
+          <p class="eyebrow">THE STUDIO</p>
+          <h2 id="studio-title" class="text-h2 mt-3 text-cream">Built by Elias Labs.</h2>
+        </div>
+        <div class="lg:col-span-8">
+          <p class="text-body-l max-w-3xl text-muted">Elias Labs is a one-person studio in Germany building focused software end to end. Last Light Arena is our first game: a small, honest survivors-like that respects your time and your trust. English first, German second. No publisher, no growth team, no dark patterns.</p>
+          <a class="text-link mt-6 inline-flex min-h-11 items-center gap-2" href="mailto:hello@eliaslabs.example">Press &amp; questions <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer__inner">
-      <span class="wordmark">Elias Labs</span>
-      <p class="copyright">© <span data-year>2026</span> Elias Labs. All rights reserved.</p>
-      <a href="mailto:hello@eliaslabs.example">hello@eliaslabs.example</a>
+  <footer class="border-t border-line bg-ink-2 py-12 md:py-16">
+    <div class="container-arena">
+      <div class="grid gap-10 md:grid-cols-2">
+        <div>
+          <a class="wordmark" href="/" aria-label="Last Light Arena — home">
+            <span class="light-mark" aria-hidden="true"></span>
+            <span>Last Light Arena</span>
+          </a>
+          <p class="mt-3 max-w-xs text-sm text-muted">Hold the last light against the horde.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-8 md:justify-items-end">
+          <div>
+            <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-subtle">Explore</h2>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a class="text-muted no-underline hover:text-cream" href="/#game">The Game</a></li>
+              <li><a class="text-muted no-underline hover:text-cream" href="/#promise">Our Promise</a></li>
+              <li><a class="text-muted no-underline hover:text-cream" href="/blog/">Blog</a></li>
+              <li><a class="text-muted no-underline hover:text-cream" href="/#studio">Studio</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-subtle">Elsewhere</h2>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a class="text-muted no-underline hover:text-cream" href="mailto:hello@eliaslabs.example">Press</a></li>
+              <li><span class="text-muted">Made in Germany</span></li>
+              <li><span class="text-muted">English</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="mt-10 border-t border-line pt-6 text-sm text-subtle">© 2026 Elias Labs. Last Light Arena is in development.</p>
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="/assets/js/site.js" defer></script>
 </body>
 </html>

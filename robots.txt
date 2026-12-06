@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elias-labs-pipeline-test.netlify.app/sitemap.xml

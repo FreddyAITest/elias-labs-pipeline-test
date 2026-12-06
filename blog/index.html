@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-x">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog — Last Light Arena</title>
+  <meta name="description" content="Development notes and research from Elias Labs on building a fair, sustainable survival game.">
+  <link rel="canonical" href="https://elias-labs-pipeline-test.netlify.app/blog/">
+  <meta name="theme-color" content="#0B0D12">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Last Light Arena">
+  <meta property="og:title" content="Blog — Last Light Arena">
+  <meta property="og:description" content="Development notes and research from Elias Labs on building a fair, sustainable survival game.">
+  <meta property="og:url" content="https://elias-labs-pipeline-test.netlify.app/blog/">
+  <meta property="og:image" content="https://elias-labs-pipeline-test.netlify.app/assets/img/og-default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Blog — Last Light Arena">
+  <meta name="twitter:description" content="Development notes and research from Elias Labs on building a fair, sustainable survival game.">
+  <meta name="twitter:image" content="https://elias-labs-pipeline-test.netlify.app/assets/img/og-default.png">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body class="min-h-screen">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header sticky top-0 z-50 border-b border-line">
+    <div class="container-arena flex min-h-16 items-center justify-between gap-4">
+      <a class="wordmark" href="/" aria-label="Last Light Arena — home">
+        <span class="light-mark" aria-hidden="true"></span>
+        <span class="flex flex-col leading-tight">
+          <span>Last Light Arena</span>
+          <span class="font-sans text-[0.7rem] font-normal tracking-normal text-muted">by Elias Labs</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-7 lg:flex" aria-label="Main">
+        <a class="nav-link" href="/#game">The Game</a>
+        <a class="nav-link" href="/#promise">Our Promise</a>
+        <a class="nav-link" href="/blog/" aria-current="page">Blog</a>
+        <a class="nav-link" href="/#studio">Studio</a>
+        <a class="btn-primary ml-2" href="/blog/the-last-light-rule/">Read the plan</a>
+      </nav>
+
+      <button class="inline-flex h-11 w-11 items-center justify-center rounded-md text-cream transition-colors hover:text-amber lg:hidden" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+
+    <div id="mobile-menu" hidden class="border-t border-line bg-surface lg:hidden">
+      <nav class="container-arena flex flex-col py-2" aria-label="Mobile">
+        <a class="nav-link min-h-12 border-b border-line px-1" href="/#game">The Game</a>
+        <a class="nav-link min-h-12 border-b border-line px-1" href="/#promise">Our Promise</a>
+        <a class="nav-link min-h-12 border-b border-line px-1" href="/blog/" aria-current="page">Blog</a>
+        <a class="nav-link min-h-12 border-b border-line px-1" href="/#studio">Studio</a>
+        <a class="btn-primary mt-4 w-full" href="/blog/the-last-light-rule/">Read the plan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="relative overflow-hidden" aria-labelledby="blog-title">
+      <div class="hero-glow pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
+      <div class="container-arena relative py-16 md:py-24">
+        <nav aria-label="Breadcrumb" class="text-sm text-muted">
+          <ol class="flex flex-wrap items-center gap-2">
+            <li><a class="text-muted underline decoration-1 underline-offset-[3px] hover:text-cream" href="/">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-cream">Blog</li>
+          </ol>
+        </nav>
+        <p class="eyebrow mt-8">FIELD NOTES</p>
+        <h1 id="blog-title" class="text-display-l mt-4 max-w-2xl text-cream">Notes from the last light.</h1>
+        <p class="text-body-l mt-5 max-w-2xl text-muted">Development and research from Elias Labs — what we’re building, what we’re measuring, and what we refuse to sell.</p>
+      </div>
+    </section>
+
+    <section class="border-t border-line bg-ink-2 section-pad" aria-labelledby="posts-title">
+      <div class="container-arena">
+        <h2 id="posts-title" class="sr-only">Articles</h2>
+        <div class="mx-auto max-w-[47.5rem]">
+          <article class="card card-hover md:p-8">
+            <p class="tag-pill">Monetization</p>
+            <h2 class="text-h3 mt-4 text-cream">
+              <a class="text-cream underline decoration-line-strong decoration-1 underline-offset-4 transition-colors hover:text-amber-bright hover:decoration-amber" href="/blog/the-last-light-rule/">The Last Light Rule: How to Monetize a Survival Game Without Selling Out</a>
+            </h2>
+            <p class="mt-3 text-muted">Mobile games can make money without selling power. A player-first look at cosmetics, optional ads, and why hardcore fairness is a business asset.</p>
+            <p class="mt-4 font-mono text-xs uppercase tracking-[0.12em] text-subtle">6 December 2026 · 7 min read</p>
+            <a class="text-link mt-5 inline-flex min-h-11 items-center gap-2" href="/blog/the-last-light-rule/">Read the article <span aria-hidden="true">→</span></a>
+          </article>
+          <p class="mt-8 text-sm text-muted">More notes soon.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line bg-ink-2 py-12 md:py-16">
+    <div class="container-arena">
+      <div class="grid gap-10 md:grid-cols-2">
+        <div>
+          <a class="wordmark" href="/" aria-label="Last Light Arena — home">
+            <span class="light-mark" aria-hidden="true"></span>
+            <span>Last Light Arena</span>
+          </a>
+          <p class="mt-3 max-w-xs text-sm text-muted">Hold the last light against the horde.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-8 md:justify-items-end">
+          <div>
+            <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-subtle">Explore</h2>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a class="text-muted no-underline hover:text-cream" href="/#game">The Game</a></li>
+              <li><a class="text-muted no-underline hover:text-cream" href="/#promise">Our Promise</a></li>
+              <li><a class="text-muted no-underline hover:text-cream" href="/blog/">Blog</a></li>
+              <li><a class="text-muted no-underline hover:text-cream" href="/#studio">Studio</a></li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-subtle">Elsewhere</h2>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a class="text-muted no-underline hover:text-cream" href="mailto:hello@eliaslabs.example">Press</a></li>
+              <li><span class="text-muted">Made in Germany</span></li>
+              <li><span class="text-muted">English</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <p class="mt-10 border-t border-line pt-6 text-sm text-subtle">© 2026 Elias Labs. Last Light Arena is in development.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>

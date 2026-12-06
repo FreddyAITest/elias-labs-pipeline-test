@@ -1,76 +1,260 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 
 const read = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
+const failures = [];
 
-const files = ["index.html", "styles.css", "script.js", "README.md"];
+const requiredFiles = [
+  "index.html",
+  "blog/index.html",
+  "blog/the-last-light-rule/index.html",
+  "404.html",
+  "assets/css/site.css",
+  "assets/js/site.js",
+  "assets/img/og-default.png",
+  "assets/img/og-article.png",
+  "favicon.svg",
+  "favicon.ico",
+  "apple-touch-icon.png",
+  "robots.txt",
+  "sitemap.xml",
+  "netlify.toml",
+  "README.md",
+];
+
+for (const file of requiredFiles) {
+  if (!existsSync(new URL(file, import.meta.url))) failures.push(`missing file: ${file}`);
+}
+
+const pages = {
+  home: "index.html",
+  blog: "blog/index.html",
+  article: "blog/the-last-light-rule/index.html",
+  notFound: "404.html",
+};
+
 const sources = {};
-
-for (const file of files) {
+for (const [name, file] of Object.entries(pages)) {
   try {
-    sources[file] = read(file);
+    sources[name] = read(file);
   } catch {
-    console.error(`FAIL missing file: ${file}`);
-    process.exit(1);
+    failures.push(`cannot read ${file}`);
   }
 }
 
-const html = sources["index.html"];
-const failures = [];
-
-const mustInclude = (label, value) => {
-  if (!html.includes(value)) failures.push(`index.html missing ${label}: ${JSON.stringify(value)}`);
+const expect = (name, html, label, value) => {
+  if (!html.includes(value)) failures.push(`${name}: missing ${label}: ${JSON.stringify(value)}`);
 };
 
-mustInclude("lang attribute", '<html lang="en">');
-mustInclude("title", "<title>Elias Labs — Pipeline Test</title>");
-mustInclude("description meta", 'content="Elias Labs builds focused software, end to end. Research, design, build, deploy."');
-mustInclude("skip link", '<a class="skip-link" href="#main">Skip to content</a>');
-mustInclude("header landmark", "<header");
-mustInclude("main landmark", '<main id="main">');
-mustInclude("footer landmark", "<footer");
-mustInclude("hero section", 'aria-labelledby="hero-title"');
-mustInclude("capabilities section", 'aria-labelledby="capabilities-title"');
-mustInclude("contact section", 'aria-labelledby="contact-title"');
-mustInclude("eyebrow copy", "ELIAS LABS · PIPELINE TEST");
-mustInclude("h1 copy", "Elias Labs builds focused software, end to end.");
-mustInclude("lead copy", "We turn a clear problem into a shipped product — research, design, build, deploy. This page is our one-page pipeline test.");
-mustInclude("capabilities heading", "What we do");
-mustInclude("card 1 heading", "Research that decides.");
-mustInclude("card 1 body", "We scope the problem before writing code.");
-mustInclude("card 2 heading", "Design that ships.");
-mustInclude("card 2 body", "Clean interfaces built for real use, not demos.");
-mustInclude("card 3 heading", "Delivery that lasts.");
-mustInclude("card 3 body", "Static, fast, and maintained after launch.");
-mustInclude("contact heading", "Built by a small team.");
-mustInclude("contact body", "A small team of researchers, designers, and engineers. Fewer handoffs, faster loops, better outcomes.");
-mustInclude("closing CTA", "Tell us what you're building →");
-mustInclude("footer year fallback", '<span data-year>2026</span>');
-mustInclude("copyright line", "© <span data-year>2026</span> Elias Labs. All rights reserved.");
-mustInclude("contact email", "hello@eliaslabs.example");
+const checkPage = (name, html, meta) => {
+  expect(name, html, "lang attribute", '<html lang="en"');
+  expect(name, html, "viewport meta", 'name="viewport"');
+  expect(name, html, "theme-color", 'name="theme-color" content="#0B0D12"');
+  expect(name, html, "skip link", '<a class="skip-link" href="#main">Skip to content</a>');
+  expect(name, html, "main landmark", '<main id="main"');
+  expect(name, html, "header landmark", "<header");
+  expect(name, html, "footer landmark", "<footer");
+  expect(name, html, "stylesheet", 'href="/assets/css/site.css"');
+  expect(name, html, "favicon svg", 'href="/favicon.svg"');
+  expect(name, html, "favicon ico", 'href="/favicon.ico"');
+  expect(name, html, "apple touch icon", 'href="/apple-touch-icon.png"');
+  expect(name, html, "title", `<title>${meta.title}</title>`);
+  expect(name, html, "description", `<meta name="description" content="${meta.description}">`);
+  if (meta.canonical) expect(name, html, "canonical", `<link rel="canonical" href="${meta.canonical}">`);
+  if (meta.image) expect(name, html, "og image", `content="${meta.image}"`);
 
-const h1Count = (html.match(/<h1[\s>]/g) || []).length;
-if (h1Count !== 1) failures.push(`index.html must have exactly one <h1> (found ${h1Count})`);
+  const h1Count = (html.match(/<h1[\s>]/g) || []).length;
+  if (h1Count !== 1) failures.push(`${name}: must have exactly one <h1> (found ${h1Count})`);
 
-const mailtoCount = (html.match(/href="mailto:hello@eliaslabs\.example"/g) || []).length;
-if (mailtoCount < 4) failures.push(`index.html must link to mailto:hello@eliaslabs.example at least 4 times (found ${mailtoCount})`);
+  if (/(?:src|href)="https?:\/\//.test(html)) {
+    const externalResources = html.match(/(?:src|href)="https?:\/\/[^"]+\.(?:css|js|woff2?|png|jpe?g|svg)"/g) || [];
+    if (externalResources.length) {
+      failures.push(`${name}: must not load external resources (found ${externalResources.length})`);
+    }
+  }
 
-const external = html.match(/(?:src|href)="https?:\/\//g);
-if (external) failures.push(`index.html must not load external resources (found ${external.length})`);
+  if (/cdn\.tailwindcss|fonts\.googleapis|fonts\.gstatic|google-analytics|googletagmanager/.test(html)) {
+    failures.push(`${name}: must not reference a CDN, Google Fonts, or analytics`);
+  }
+};
 
-if (!/--color-accent:\s*#1F4FD8/i.test(sources["styles.css"])) {
-  failures.push("styles.css missing accent token --color-accent: #1F4FD8");
+const home = sources.home;
+const blog = sources.blog;
+const article = sources.article;
+const notFound = sources.notFound;
+
+checkPage("home", home, {
+  canonical: "https://elias-labs-pipeline-test.netlify.app/",
+  title: "Last Light Arena — Hold the last light against the horde",
+  description:
+    "A top-down iOS arena survival built for short runs, hard choices, and a fair fight. Meet Last Light Arena and read our player-first monetization plan.",
+  image: "https://elias-labs-pipeline-test.netlify.app/assets/img/og-default.png",
+});
+
+checkPage("blog", blog, {
+  canonical: "https://elias-labs-pipeline-test.netlify.app/blog/",
+  title: "Blog — Last Light Arena",
+  description: "Development notes and research from Elias Labs on building a fair, sustainable survival game.",
+  image: "https://elias-labs-pipeline-test.netlify.app/assets/img/og-default.png",
+});
+
+checkPage("article", article, {
+  canonical: "https://elias-labs-pipeline-test.netlify.app/blog/the-last-light-rule/",
+  title:
+    "The Last Light Rule: How to Monetize a Survival Game Without Selling Out — Last Light Arena",
+  description:
+    "Mobile games can make money without selling power. A player-first look at cosmetics, optional ads, and why hardcore fairness is a business asset.",
+  image: "https://elias-labs-pipeline-test.netlify.app/assets/img/og-article.png",
+});
+
+checkPage("notFound", notFound, {
+  title: "Page not found — Last Light Arena",
+  description: "The page you were looking for is not here.",
+});
+
+// Home copy deck (verbatim)
+const homeStrings = [
+  "iOS · In development",
+  "LAST LIGHT ARENA",
+  "Hold the last light against the horde.",
+  "A top-down arena survival built for short runs, hard choices, and a fair fight — even after the lantern burns low.",
+  "Explore the game",
+  "Read the monetization plan",
+  "Free to play. No pay-to-win. No loot boxes.",
+  "THE GAME",
+  "Short runs. Hard choices. One last light.",
+  "Two authored arenas",
+  "Tells you can learn",
+  "One weapon. Four paths.",
+  "Builds with real stakes",
+  "HARDCORE · IN DEVELOPMENT",
+  "The one mode we will not monetize.",
+  "PLAYER-FIRST MONETIZATION",
+  "We sell identity, not power.",
+  "Sell identity, not power.",
+  "Optional means optional.",
+  "Hardcore stays pure.",
+  "No loot boxes. Ever.",
+  "THE STUDIO",
+  "Built by Elias Labs.",
+  "© 2026 Elias Labs. Last Light Arena is in development.",
+];
+for (const value of homeStrings) expect("home", home, "copy", value);
+
+if (!home.includes('href="/blog/the-last-light-rule/"')) failures.push("home: missing article link");
+if (!home.includes('href="/blog/the-last-light-rule/#the-hardcore-promise"')) {
+  failures.push("home: missing hardcore article anchor link");
+}
+if (!home.includes('id="game"') || !home.includes('id="hardcore"') || !home.includes('id="promise"') || !home.includes('id="studio"')) {
+  failures.push("home: missing one of the required section ids (game, hardcore, promise, studio)");
 }
 
-if (!/prefers-reduced-motion:\s*reduce/.test(sources["styles.css"])) {
-  failures.push("styles.css missing prefers-reduced-motion block");
+// Blog index
+const blogStrings = [
+  "FIELD NOTES",
+  "Notes from the last light.",
+  "The Last Light Rule: How to Monetize a Survival Game Without Selling Out",
+  "6 December 2026 · 7 min read",
+  "More notes soon.",
+];
+for (const value of blogStrings) expect("blog", blog, "copy", value);
+if (!blog.includes('aria-current="page"')) failures.push("blog: missing aria-current on the Blog nav link");
+
+// Article integrity (source: blog-article revision f11d0fc9-d7f2-4cd8-bf4e-019a0a3b4371)
+const articleText = [
+  "The ten-minute test",
+  "What the industry is actually doing",
+  "Three traps",
+  "A better model for a game like Last Light Arena",
+  "The hardcore promise",
+  "How to know it is working",
+  "The long game",
+  "Sources",
+  "Trap one: selling power.",
+  "Trap two: ad creep.",
+  "Trap three: loot boxes.",
+  "By Elias Labs",
+  "6 December 2026",
+  "7 min read",
+];
+for (const value of articleText) expect("article", article, "copy", value);
+
+const sectionIds = [
+  "the-ten-minute-test",
+  "what-the-industry-is-actually-doing",
+  "three-traps",
+  "a-better-model-for-a-game-like-last-light-arena",
+  "the-hardcore-promise",
+  "how-to-know-it-is-working",
+  "the-long-game",
+  "sources",
+];
+for (const id of sectionIds) {
+  if (!article.includes(`id="${id}"`)) failures.push(`article: missing section id ${id}`);
 }
 
-if (!/@media\s*\(min-width:\s*768px\)/.test(sources["styles.css"])) {
-  failures.push("styles.css missing min-width: 768px breakpoint");
+const tocIds = sectionIds.slice(0, 7);
+const tocMatches = article.match(/href="#([a-z0-9-]+)"/g) || [];
+for (const id of tocIds) {
+  if (!tocMatches.includes(`href="#${id}"`)) failures.push(`article: table of contents missing #${id}`);
+}
+if (tocMatches.includes('href="#sources"')) failures.push("article: Sources must not appear in the table of contents");
+
+const sourceUrls = [
+  "https://gameanalytics.com/reports/2026-mobile-pc-gaming-benchmarks",
+  "https://www.gamesindustry.biz/global-mobile-games-revenue-reaches-818bn-in-2025",
+  "https://gamedevreports.substack.com/p/appmagic-mobile-games-monetization",
+  "https://www.gamesindustry.biz/45-of-uk-children-spend-money-on-loot-boxes-according-to-government-research-four-point-plan-implemented-to-strengthen-safeguards",
+  "https://developer.apple.com/app-store/review/guidelines/",
+  "https://mobilegamer.biz/two-months-in-survivor-io-passes-75m-from-37m-downloads/",
+  "https://en.wikipedia.org/wiki/Vampire_Survivors",
+  "https://store.steampowered.com/app/1942280/Brotato/",
+  "https://store.steampowered.com/app/1966900/20_Minutes_Till_Dawn/",
+];
+for (const url of sourceUrls) {
+  if (!article.includes(url)) failures.push(`article: missing source link ${url}`);
+}
+const sourceLinkCount = (article.match(/rel="noopener noreferrer"/g) || []).length;
+if (sourceLinkCount < 9) failures.push(`article: expected external citation links with rel=noopener (found ${sourceLinkCount})`);
+
+const facts = ["22%", "$81.8 billion", "45%", "$75 million", "Vampire Survivors", "Survivor.io"];
+for (const fact of facts) {
+  if (!article.includes(fact)) failures.push(`article: missing key fact ${JSON.stringify(fact)}`);
 }
 
-if (!/data\.querySelectorAll|querySelectorAll\('\[data-year\]'\)|data-year/.test(sources["script.js"])) {
-  failures.push("script.js does not update the footer year");
+// SEO files
+const robots = read("robots.txt");
+const sitemap = read("sitemap.xml");
+for (const url of [
+  "https://elias-labs-pipeline-test.netlify.app/",
+  "https://elias-labs-pipeline-test.netlify.app/blog/",
+  "https://elias-labs-pipeline-test.netlify.app/blog/the-last-light-rule/",
+]) {
+  if (!sitemap.includes(`<loc>${url}</loc>`)) failures.push(`sitemap.xml missing ${url}`);
+}
+if (!robots.includes("Sitemap: https://elias-labs-pipeline-test.netlify.app/sitemap.xml")) {
+  failures.push("robots.txt missing sitemap directive");
+}
+
+// Build + Netlify config
+const netlify = read("netlify.toml");
+if (!/command\s*=\s*"npm run build"/.test(netlify)) failures.push("netlify.toml missing build command");
+if (!/publish\s*=\s*"\."/.test(netlify)) failures.push('netlify.toml must publish "."');
+if (!netlify.includes("/blog/the-last-light-rule")) failures.push("netlify.toml missing article redirect");
+
+// Compiled Tailwind, not a CDN
+try {
+  const css = read("assets/css/site.css");
+  if (!/#ffc766/i.test(css)) failures.push("compiled CSS missing amber token");
+  if (css.length < 5000) failures.push("compiled CSS looks too small; run npm run build");
+  if (css.length > 200000) failures.push("compiled CSS is unexpectedly large");
+} catch {
+  failures.push("assets/css/site.css is missing; run npm run build");
+}
+
+// JS robustness
+const js = read("assets/js/site.js");
+for (const needle of ["data-menu-toggle", "aria-expanded", "IntersectionObserver", "prefers-reduced-motion"]) {
+  if (!js.includes(needle)) failures.push(`site.js missing ${needle}`);
 }
 
 if (failures.length > 0) {
@@ -78,4 +262,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`PASS ${files.length} files checked; structure, copy, and tokens match the spec.`);
+console.log(`PASS ${requiredFiles.length} files checked; all 4 routes, copy, article, SEO, and build config match the spec.`);
