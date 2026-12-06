@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Last Light Arena">
+  <rect width="64" height="64" rx="14" fill="#0B0D12"/>
+  <circle cx="32" cy="32" r="19" fill="#FFC766" opacity="0.14"/>
+  <circle cx="32" cy="32" r="12" fill="#FFC766" opacity="0.32"/>
+  <circle cx="32" cy="32" r="6.5" fill="#FFDD9A"/>
+</svg>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-x">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — Last Light Arena</title>
+  <meta name="description" content="The page you were looking for is not here.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B0D12">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body class="min-h-screen">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header sticky top-0 z-50 border-b border-line">
+    <div class="container-arena flex min-h-16 items-center justify-between gap-4">
+      <a class="wordmark" href="/" aria-label="Last Light Arena — home">
+        <span class="light-mark" aria-hidden="true"></span>
+        <span class="flex flex-col leading-tight">
+          <span>Last Light Arena</span>
+          <span class="font-sans text-[0.7rem] font-normal tracking-normal text-muted">by Elias Labs</span>
+        </span>
+      </a>
+      <a class="btn-secondary hidden sm:inline-flex" href="/">Back to the arena</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="relative overflow-hidden" aria-labelledby="notfound-title">
+      <div class="hero-glow pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
+      <div class="container-arena relative flex min-h-[60vh] flex-col justify-center py-20">
+        <p class="eyebrow">404</p>
+        <h1 id="notfound-title" class="text-display-l mt-4 text-cream">The light went out here.</h1>
+        <p class="text-body-l mt-5 max-w-xl text-muted">That page doesn’t exist. Head back to the arena.</p>
+        <a class="btn-primary mt-8 self-start" href="/">Back to the arena</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line bg-ink-2 py-8">
+    <div class="container-arena">
+      <p class="text-sm text-subtle">© 2026 Elias Labs. Last Light Arena is in development.</p>
+    </div>
+  </footer>
+
+  <script src="/assets/js/site.js" defer></script>
+</body>
+</html>
