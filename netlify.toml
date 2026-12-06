@@ -10,13 +10,11 @@
   from = "/blog/the-last-light-rule"
   to = "/blog/the-last-light-rule/"
   status = 301
-  force = true
 
 [[redirects]]
   from = "/blog"
   to = "/blog/"
   status = 301
-  force = true
 
 [[headers]]
   for = "/*"
