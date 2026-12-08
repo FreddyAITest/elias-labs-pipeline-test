@@ -237,6 +237,14 @@
     @apply inline-flex min-h-11 items-center text-[0.95rem] font-medium text-muted transition-colors duration-150 hover:text-cream;
   }
 
+  .footer-link {
+    @apply inline-flex min-h-11 min-w-11 items-center text-muted no-underline hover:text-cream;
+  }
+
+  .breadcrumb-link {
+    @apply inline-flex min-h-11 min-w-11 items-center text-muted underline decoration-1 underline-offset-[3px] hover:text-cream;
+  }
+
   .nav-link[aria-current="page"] {
     @apply text-cream;
   }
