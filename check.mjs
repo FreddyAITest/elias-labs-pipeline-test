@@ -200,12 +200,60 @@ const roadmapStrings = [
 ];
 for (const value of roadmapStrings) expect("roadmap", roadmap, "copy", value);
 
-const roadmapStatuses = [
-  '<span class="status-pill status-pill--next">Next</span>',
-  '<span class="status-pill status-pill--exploring">Exploring</span>',
-  '<span class="status-pill">In development</span>',
+const attrValue = (attrs, name) => {
+  const match = attrs.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`));
+  return match ? (match[1] ?? match[2]) : "";
+};
+const classTokens = (attrs) => attrValue(attrs, "class").split(/\s+/).filter(Boolean);
+const normalizeText = (text) =>
+  text.replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+
+const roadmapCards = [];
+for (const match of roadmap.matchAll(/<article\b([^>]*)>([\s\S]*?)<\/article>/g)) {
+  const attrs = match[1];
+  const body = match[2];
+  if (!classTokens(attrs).includes("card")) continue;
+
+  const headingMatch = body.match(/<h2\b([^>]*)>([\s\S]*?)<\/h2>/);
+  const statusMatch = [...body.matchAll(/<span\b([^>]*)>([\s\S]*?)<\/span>/g)].find(([, spanAttrs]) =>
+    classTokens(spanAttrs).includes("status-pill"),
+  );
+
+  roadmapCards.push({
+    heading: headingMatch ? normalizeText(headingMatch[2]) : "",
+    status: statusMatch ? normalizeText(statusMatch[2]) : "",
+  });
+}
+
+const expectedRoadmapCards = [
+  { heading: "Daily & Weekly Challenges", status: "Next" },
+  { heading: "Weapon Evolutions & Synergies", status: "Exploring" },
+  { heading: "Seasons & Leaderboards", status: "In development" },
+  { heading: "New Arenas & Bosses", status: "In development" },
+  { heading: "Cosmetics & Supporter Pack", status: "Next" },
+  { heading: "Opt-in Rewarded Ads + Remove Ads", status: "In development" },
 ];
-for (const value of roadmapStatuses) expect("roadmap", roadmap, "status chip", value);
+
+if (roadmapCards.length !== expectedRoadmapCards.length) {
+  failures.push(
+    `roadmap: expected exactly ${expectedRoadmapCards.length} feature cards, found ${roadmapCards.length}`,
+  );
+}
+for (let index = 0; index < expectedRoadmapCards.length; index += 1) {
+  const expected = expectedRoadmapCards[index];
+  const card = roadmapCards[index];
+  if (!card) continue;
+  if (card.heading !== expected.heading) {
+    failures.push(
+      `roadmap: feature card ${index + 1} should be ${JSON.stringify(expected.heading)} (found ${JSON.stringify(card.heading)})`,
+    );
+  }
+  if (card.status !== expected.status) {
+    failures.push(
+      `roadmap: ${JSON.stringify(expected.heading)} status should be ${JSON.stringify(expected.status)} (found ${JSON.stringify(card.status)})`,
+    );
+  }
+}
 
 if (!roadmap.includes('aria-current="page"')) failures.push("roadmap: missing aria-current on the Roadmap nav/breadcrumb");
 if (!roadmap.includes('href="/blog/the-last-light-rule/"')) failures.push("roadmap: missing player-first plan link");
