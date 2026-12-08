@@ -5,6 +5,7 @@ const failures = [];
 
 const requiredFiles = [
   "index.html",
+  "roadmap/index.html",
   "blog/index.html",
   "blog/the-last-light-rule/index.html",
   "404.html",
@@ -27,6 +28,7 @@ for (const file of requiredFiles) {
 
 const pages = {
   home: "index.html",
+  roadmap: "roadmap/index.html",
   blog: "blog/index.html",
   article: "blog/the-last-light-rule/index.html",
   notFound: "404.html",
@@ -78,6 +80,7 @@ const checkPage = (name, html, meta) => {
 };
 
 const home = sources.home;
+const roadmap = sources.roadmap;
 const blog = sources.blog;
 const article = sources.article;
 const notFound = sources.notFound;
@@ -87,6 +90,14 @@ checkPage("home", home, {
   title: "Last Light Arena — Hold the last light against the horde",
   description:
     "A top-down iOS arena survival built for short runs, hard choices, and a fair fight. Meet Last Light Arena and read our player-first monetization plan.",
+  image: "https://elias-labs-pipeline-test.netlify.app/assets/img/og-default.png",
+});
+
+checkPage("roadmap", roadmap, {
+  canonical: "https://elias-labs-pipeline-test.netlify.app/roadmap/",
+  title: "What's Next — Roadmap — Last Light Arena",
+  description:
+    "What's next in Last Light Arena: daily challenges, weapon evolutions, seasons, new arenas, cosmetics, and fair opt-in ads. Honest status, no release dates.",
   image: "https://elias-labs-pipeline-test.netlify.app/assets/img/og-default.png",
 });
 
@@ -136,6 +147,13 @@ const homeStrings = [
   "No loot boxes. Ever.",
   "THE STUDIO",
   "Built by Elias Labs.",
+  "WHAT'S NEXT",
+  "The road ahead.",
+  "The next features we're building — with honest status, not release dates.",
+  "Daily &amp; Weekly Challenges",
+  "Weapon Evolutions &amp; Synergies",
+  "New Arenas &amp; Bosses",
+  "See the full roadmap",
   "© 2026 Elias Labs. Last Light Arena is in development.",
 ];
 for (const value of homeStrings) expect("home", home, "copy", value);
@@ -144,8 +162,56 @@ if (!home.includes('href="/blog/the-last-light-rule/"')) failures.push("home: mi
 if (!home.includes('href="/blog/the-last-light-rule/#the-hardcore-promise"')) {
   failures.push("home: missing hardcore article anchor link");
 }
+if (!home.includes('href="/roadmap/"')) failures.push("home: missing roadmap link");
+if (!home.includes('id="roadmap"')) failures.push("home: missing roadmap teaser section");
 if (!home.includes('id="game"') || !home.includes('id="hardcore"') || !home.includes('id="promise"') || !home.includes('id="studio"')) {
   failures.push("home: missing one of the required section ids (game, hardcore, promise, studio)");
+}
+
+// Roadmap page (source: design-spec on ELIA-19, revision d58cf1b1-83aa-4ec8-92ae-7ac0061eb1df)
+const roadmapStrings = [
+  "WHAT'S NEXT",
+  "What we’re building next.",
+  "The next features for Last Light Arena, ranked by what players want most",
+  "Each feature shows the interest it serves, why players want it, and its real status.",
+  "How to read the status",
+  "In the build now.",
+  "The next thing we plan to build.",
+  "Prototyping and deciding whether it fits.",
+  "Retention",
+  "Daily &amp; Weekly Challenges",
+  "A reason to return every day without grinding.",
+  "Depth &amp; mastery",
+  "Weapon Evolutions &amp; Synergies",
+  "Competition &amp; social",
+  "Seasons &amp; Leaderboards",
+  "Content cadence",
+  "New Arenas &amp; Bosses",
+  "Identity monetization",
+  "Cosmetics &amp; Supporter Pack",
+  "Player-friendly monetization",
+  "Opt-in Rewarded Ads + Remove Ads",
+  "ALSO IN THE WORKS",
+  "Quality of life: achievements &amp; cloud save",
+  "HOW WE CHOOSE",
+  "Retention and depth before monetization.",
+  "Read the full player-first plan",
+  "See the arena for yourself.",
+];
+for (const value of roadmapStrings) expect("roadmap", roadmap, "copy", value);
+
+const roadmapStatuses = [
+  '<span class="status-pill status-pill--next">Next</span>',
+  '<span class="status-pill status-pill--exploring">Exploring</span>',
+  '<span class="status-pill">In development</span>',
+];
+for (const value of roadmapStatuses) expect("roadmap", roadmap, "status chip", value);
+
+if (!roadmap.includes('aria-current="page"')) failures.push("roadmap: missing aria-current on the Roadmap nav/breadcrumb");
+if (!roadmap.includes('href="/blog/the-last-light-rule/"')) failures.push("roadmap: missing player-first plan link");
+if (!roadmap.includes('href="/roadmap/"')) failures.push("roadmap: missing roadmap nav/footer link");
+if (/coming soon|\bQ[1-4]\b|release date:/i.test(roadmap)) {
+  failures.push("roadmap: must not contain release dates or 'coming soon' wording");
 }
 
 // Blog index
@@ -226,6 +292,7 @@ const robots = read("robots.txt");
 const sitemap = read("sitemap.xml");
 for (const url of [
   "https://elias-labs-pipeline-test.netlify.app/",
+  "https://elias-labs-pipeline-test.netlify.app/roadmap/",
   "https://elias-labs-pipeline-test.netlify.app/blog/",
   "https://elias-labs-pipeline-test.netlify.app/blog/the-last-light-rule/",
 ]) {
@@ -262,4 +329,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log(`PASS ${requiredFiles.length} files checked; all 4 routes, copy, article, SEO, and build config match the spec.`);
+console.log(`PASS ${requiredFiles.length} files checked; all 5 routes, copy, roadmap, article, SEO, and build config match the spec.`);

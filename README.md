@@ -15,6 +15,7 @@ no analytics, and no third-party runtime requests.
 | Route | File |
 |---|---|
 | `/` | `index.html` |
+| `/roadmap/` | `roadmap/index.html` |
 | `/blog/` | `blog/index.html` |
 | `/blog/the-last-light-rule/` | `blog/the-last-light-rule/index.html` |
 | `/404.html` | `404.html` |
@@ -51,8 +52,9 @@ npm run verify   # build + check
 - every route and required asset exists;
 - one `<h1>` per page, unique title + description, canonical URL, skip link, landmarks;
 - the home copy deck and article copy match the design spec;
+- the roadmap page's title, metadata, one H1, six feature cards, honest status chips, and nav/footer links;
 - the article's seven section IDs, table of contents, nine sources, citation links, and key facts;
-- `robots.txt` / `sitemap.xml` contain the three URLs;
+- `robots.txt` / `sitemap.xml` contain the four URLs;
 - the Tailwind CSS is compiled locally (no CDN) and tokens are present;
 - `netlify.toml` builds and publishes the right directory.
 
@@ -74,6 +76,8 @@ secrets are required.
 ## Content sources
 
 - Design target: `design-spec` document on ELIA-8 (revision `7f8094f6-9a99-444b-bd0d-be6f66119904`).
+- Roadmap page: `design-spec` document on ELIA-19 (revision `d58cf1b1-83aa-4ec8-92ae-7ac0061eb1df`);
+  feature statuses and "why players want it" come from the `market-brief` on ELIA-18.
 - Article source: `blog-article` document on ELIA-7, **revision `f11d0fc9-d7f2-4cd8-bf4e-019a0a3b4371`**
   (6 December 2026). The article body is reproduced with only the structural changes allowed by
   the design spec: template H1/standfirst replace the source title/meta, and the three trap

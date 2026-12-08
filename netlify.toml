@@ -12,6 +12,11 @@
   status = 301
 
 [[redirects]]
+  from = "/roadmap"
+  to = "/roadmap/"
+  status = 301
+
+[[redirects]]
   from = "/blog"
   to = "/blog/"
   status = 301

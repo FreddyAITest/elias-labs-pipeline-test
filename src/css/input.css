@@ -2,6 +2,7 @@
 
 @source "../../*.html";
 @source "../../blog/**/*.html";
+@source "../../roadmap/**/*.html";
 @source "../../assets/js/*.js";
 
 @theme {
@@ -186,6 +187,25 @@
     content: "";
     @apply inline-block h-1.5 w-1.5 rounded-full bg-amber;
     box-shadow: 0 0 8px 1px rgba(255, 199, 102, 0.6);
+  }
+
+  .status-pill--next {
+    @apply text-cream;
+  }
+
+  .status-pill--next::before {
+    background: var(--color-amber-bright);
+    box-shadow: none;
+  }
+
+  .status-pill--exploring {
+    @apply text-muted;
+  }
+
+  .status-pill--exploring::before {
+    background: transparent;
+    border: 1.5px solid var(--color-muted);
+    box-shadow: none;
   }
 
   .tag-pill {
